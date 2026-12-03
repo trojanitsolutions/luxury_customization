@@ -23,7 +23,7 @@ def create_custom_fields():
                 frappe.clear_cache(doctype=doctype)
 
 def delete_custom_fields(): 
-    custom_fields_to_delete = { "Sales Invoice": ["old_invoice_number"] }  
+    custom_fields_to_delete = { "Sales Invoice": ["old_invoice_number", "payment_discount_amount"] }  
 
     for doctype, fields in custom_fields_to_delete.items(): 
         for field_name in fields: 
@@ -31,3 +31,18 @@ def delete_custom_fields():
                 frappe.delete_doc("Custom Field", f"{doctype}-{field_name}", ignore_missing=True) 
                 frappe.db.commit() 
                 frappe.clear_cache(doctype=doctype)      
+
+# The Additional Discount section holds the discount given while receiving payment
+# (see payment_entry.py). Accounts Settings > "Enable Discounts and Margin" hides it on all
+# selling and buying documents; keep it visible on Sales Invoice only.
+ALWAYS_VISIBLE_FIELDS = ("additional_discount_section", "additional_discount_account")
+
+
+def show_additional_discount_section(doc=None, method=None):
+    from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+    for fieldname in ALWAYS_VISIBLE_FIELDS:
+        make_property_setter(
+            "Sales Invoice", fieldname, "hidden", 0, "Check", validate_fields_for_doctype=False
+        )
+    frappe.clear_cache(doctype="Sales Invoice")

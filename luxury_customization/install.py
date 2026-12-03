@@ -10,7 +10,8 @@ from luxury_customization.customizations import (
 	item_price,
 	uom_hierarchy,
 	item_images,
-	sales_invoice
+	sales_invoice,
+	payment_entry,
 )
 from luxury_customization.barcode import item_barcode
 
@@ -27,6 +28,7 @@ CUSTOM_FIELD_MODULES = [
 	item_images,
 	sales_invoice,
 	item_barcode,
+	payment_entry,
 ]
 
 
@@ -42,3 +44,4 @@ def setup_customizations():
 	for module in CUSTOM_FIELD_MODULES:
 		module.create_custom_fields()
 	rate_precision.set_rate_precision()
+	sales_invoice.show_additional_discount_section()

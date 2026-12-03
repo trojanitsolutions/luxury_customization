@@ -52,6 +52,7 @@ doctype_js = {
 	"Purchase Invoice": ["public/js/uom_hierarchy.js", "public/js/purchase_invoice.js", "public/js/item_images.js"],
 	"Supplier Quotation": ["public/js/uom_hierarchy.js", "public/js/supplier_quotation.js"],
 	"Material Request": "public/js/material_request.js",
+	"Payment Entry": "public/js/payment_entry.js",
 }
 
 fixtures = [
@@ -186,6 +187,14 @@ doc_events = {
 		"validate": "luxury_customization.customizations.supplier_quotation.validate",
 		"before_update_after_submit": "luxury_customization.customizations.supplier_quotation.validate",
 		"on_submit": "luxury_customization.customizations.uom_hierarchy.on_submit",
+	},
+	"Accounts Settings": {
+		"on_update": "luxury_customization.customizations.sales_invoice.show_additional_discount_section",
+	},
+	"Payment Entry": {
+		"before_validate": "luxury_customization.customizations.payment_entry.before_validate",
+		"before_submit": "luxury_customization.customizations.payment_entry.before_submit",
+		"on_cancel": "luxury_customization.customizations.payment_entry.on_cancel",
 	},
 	"Employee Checkin": {
 		"before_insert": "luxury_customization.customizations.employee_checkin.set_check_in_time",
