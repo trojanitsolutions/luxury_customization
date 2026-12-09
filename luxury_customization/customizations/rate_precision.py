@@ -9,3 +9,7 @@ def set_rate_precision():
     for doctype in ITEM_DOCTYPES:
         for field in RATE_FIELDS:
             make_property_setter(doctype, field, "precision", PRECISION, "Select", validate_fields_for_doctype=False)
+    # Item Price rate (e.g. 1.125) would otherwise use the 2-decimal system currency precision.
+    make_property_setter(
+        "Item Price", "price_list_rate", "precision", PRECISION, "Select", validate_fields_for_doctype=False
+    )
