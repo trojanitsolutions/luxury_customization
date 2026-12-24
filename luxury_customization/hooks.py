@@ -23,16 +23,21 @@ app_license = "mit"
 after_install = "luxury_customization.install.after_install"
 after_migrate = "luxury_customization.install.after_migrate"
 after_uninstall = "luxury_customization.uninstall.after_uninstall"
+
+on_session_creation = "luxury_customization.customizations.festive.flag_new_login"
 # Includes in <head>
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/luxury_customization/css/luxury_customization.css"
-app_include_js = ["/assets/luxury_customization/js/barcode/barcode_multi_item.js"]
+app_include_css = ["festive.bundle.css"]
+app_include_js = [
+	"/assets/luxury_customization/js/barcode/barcode_multi_item.js",
+	"festive.bundle.js",
+]
 
 # include js, css files in header of web template
-# web_include_css = "/assets/luxury_customization/css/luxury_customization.css"
-# web_include_js = "/assets/luxury_customization/js/luxury_customization.js"
+web_include_css = ["festive.bundle.css"]
+web_include_js = ["festive.bundle.js"]
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "luxury_customization/public/scss/website"
